@@ -265,6 +265,9 @@ void OpModeRobotBase::LoopFunc() {
 }
 
 void OpModeRobotBase::StartCompetition() {
+  // Include opmodes added in the robot's constructor
+  wpi::RobotState::PublishOpModes();
+
   if constexpr (IsSimulation()) {
     SimulationStart();
   }

@@ -242,6 +242,31 @@ class OpModeRobotTest {
   }
 
   @Test
+  void publishesOpModesOnStart() throws InterruptedException {
+    class MyMockRobot extends MockRobot {
+      MyMockRobot() {
+        // No publishOpModes() call
+        addOpMode(RobotMode.AUTONOMOUS, "AddedInConstructor", MockOpMode::new);
+      }
+    }
+
+    MyMockRobot robot = new MyMockRobot();
+    assertEquals(0, DriverStationSim.getOpModeOptions().length);
+
+    Thread robotThread = new Thread(robot::startCompetition);
+    robotThread.start();
+    SimHooks.waitForProgramStart();
+
+    var options = DriverStationSim.getOpModeOptions();
+    assertEquals(1, options.length);
+    assertEquals("AddedInConstructor", options[0].name);
+
+    robot.endCompetition();
+    robotThread.join();
+    robot.close();
+  }
+
+  @Test
   void clearOpModes() {
     class MyMockRobot extends MockRobot {
       MyMockRobot() {

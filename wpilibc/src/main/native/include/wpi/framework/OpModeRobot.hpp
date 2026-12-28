@@ -297,8 +297,8 @@ class OpModeRobotBase : public RobotBase {
 
   /**
    * Adds an operating mode option using a factory function that creates the
-   * opmode. It's necessary to call PublishOpModes() to make the added modes
-   * visible to the driver station.
+   * opmode. Once the robot program has started, PublishOpModes() must be called
+   * to make the added modes visible to the driver station.
    *
    * @param mode robot mode
    * @param name name of the operating mode
@@ -316,8 +316,8 @@ class OpModeRobotBase : public RobotBase {
 
   /**
    * Adds an operating mode option using a factory function that creates the
-   * opmode. It's necessary to call PublishOpModes() to make the added modes
-   * visible to the driver station.
+   * opmode. Once the robot program has started, PublishOpModes() must be called
+   * to make the added modes visible to the driver station.
    *
    * @param mode robot mode
    * @param name name of the operating mode
@@ -331,8 +331,8 @@ class OpModeRobotBase : public RobotBase {
 
   /**
    * Adds an operating mode option using a factory function that creates the
-   * opmode. It's necessary to call PublishOpModes() to make the added modes
-   * visible to the driver station.
+   * opmode. Once the robot program has started, PublishOpModes() must be called
+   * to make the added modes visible to the driver station.
    *
    * @param mode robot mode
    * @param name name of the operating mode
@@ -342,8 +342,9 @@ class OpModeRobotBase : public RobotBase {
                         OpModeFactory factory);
 
   /**
-   * Removes an operating mode option. It's necessary to call PublishOpModes()
-   * to make the removed mode no longer visible to the driver station.
+   * Removes an operating mode option. Once the robot program has started,
+   * PublishOpModes() must be called to make the removed mode no longer visible
+   * to the driver station.
    *
    * @param mode robot mode
    * @param name name of the operating mode
@@ -351,7 +352,8 @@ class OpModeRobotBase : public RobotBase {
   void RemoveOpMode(RobotMode mode, std::string_view name);
 
   /**
-   * Publishes the operating mode options to the driver station.
+   * Publishes the operating mode options to the driver station. This happens
+   * automatically when the robot program starts.
    */
   void PublishOpModes();
 
@@ -456,8 +458,9 @@ class OpModeRobot : public OpModeRobotBase {
   explicit OpModeRobot() : OpModeRobotBase{} {}
 
   /**
-   * Adds an operating mode option. It's necessary to call PublishOpModes() to
-   * make the added modes visible to the driver station.
+   * Adds an operating mode option. Once the robot program has started,
+   * PublishOpModes() must be called to make the added modes visible to the
+   * driver station.
    *
    * @tparam T opmode class; must be a public, non-abstract subclass of OpMode
    * with a public constructor that either takes no arguments or accepts a
@@ -485,8 +488,9 @@ class OpModeRobot : public OpModeRobotBase {
   }
 
   /**
-   * Adds an operating mode option. It's necessary to call PublishOpModes() to
-   * make the added modes visible to the driver station.
+   * Adds an operating mode option. Once the robot program has started,
+   * PublishOpModes() must be called to make the added modes visible to the
+   * driver station.
    *
    * @tparam T opmode class; must be a public, non-abstract subclass of OpMode
    * with a public constructor that either takes no arguments or accepts a
