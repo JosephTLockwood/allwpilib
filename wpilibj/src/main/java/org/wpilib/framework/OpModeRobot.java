@@ -192,8 +192,8 @@ public abstract class OpModeRobot extends RobotBase {
   }
 
   /**
-   * Adds an opmode using a factory function that creates the opmode. It's necessary to call
-   * publishOpModes() to make the added mode visible to the driver station.
+   * Adds an opmode using a factory function that creates the opmode. Once the robot program has
+   * started, publishOpModes() must be called to make the added mode visible to the driver station.
    *
    * @param mode robot mode
    * @param name name of the operating mode
@@ -217,8 +217,8 @@ public abstract class OpModeRobot extends RobotBase {
   }
 
   /**
-   * Adds an opmode using a factory function that creates the opmode. It's necessary to call
-   * publishOpModes() to make the added mode visible to the driver station.
+   * Adds an opmode using a factory function that creates the opmode. Once the robot program has
+   * started, publishOpModes() must be called to make the added mode visible to the driver station.
    *
    * @param mode robot mode
    * @param name name of the operating mode
@@ -233,8 +233,8 @@ public abstract class OpModeRobot extends RobotBase {
   }
 
   /**
-   * Adds an opmode using a factory function that creates the opmode. It's necessary to call
-   * publishOpModes() to make the added mode visible to the driver station.
+   * Adds an opmode using a factory function that creates the opmode. Once the robot program has
+   * started, publishOpModes() must be called to make the added mode visible to the driver station.
    *
    * @param mode robot mode
    * @param name name of the operating mode
@@ -247,8 +247,8 @@ public abstract class OpModeRobot extends RobotBase {
   }
 
   /**
-   * Adds an opmode using a factory function that creates the opmode. It's necessary to call
-   * publishOpModes() to make the added mode visible to the driver station.
+   * Adds an opmode using a factory function that creates the opmode. Once the robot program has
+   * started, publishOpModes() must be called to make the added mode visible to the driver station.
    *
    * @param mode robot mode
    * @param name name of the operating mode
@@ -263,8 +263,8 @@ public abstract class OpModeRobot extends RobotBase {
    * Adds an opmode for an opmode class. The class must be a public, non-abstract subclass of OpMode
    * with a public constructor that either takes no arguments or accepts a single argument
    * assignable from this robot class type (the latter is preferred; if multiple match, the most
-   * specific parameter type is used). It's necessary to call publishOpModes() to make the added
-   * mode visible to the driver station.
+   * specific parameter type is used). Once the robot program has started, publishOpModes() must be
+   * called to make the added mode visible to the driver station.
    *
    * @param mode robot mode
    * @param name name of the operating mode
@@ -298,8 +298,8 @@ public abstract class OpModeRobot extends RobotBase {
    * Adds an opmode for an opmode class. The class must be a public, non-abstract subclass of OpMode
    * with a public constructor that either takes no arguments or accepts a single argument
    * assignable from this robot class type (the latter is preferred; if multiple match, the most
-   * specific parameter type is used). It's necessary to call publishOpModes() to make the added
-   * mode visible to the driver station.
+   * specific parameter type is used). Once the robot program has started, publishOpModes() must be
+   * called to make the added mode visible to the driver station.
    *
    * @param mode robot mode
    * @param name name of the operating mode
@@ -317,8 +317,8 @@ public abstract class OpModeRobot extends RobotBase {
    * Adds an opmode for an opmode class. The class must be a public, non-abstract subclass of OpMode
    * with a public constructor that either takes no arguments or accepts a single argument
    * assignable from this robot class type (the latter is preferred; if multiple match, the most
-   * specific parameter type is used). It's necessary to call publishOpModes() to make the added
-   * mode visible to the driver station.
+   * specific parameter type is used). Once the robot program has started, publishOpModes() must be
+   * called to make the added mode visible to the driver station.
    *
    * @param mode robot mode
    * @param name name of the operating mode
@@ -334,8 +334,8 @@ public abstract class OpModeRobot extends RobotBase {
    * Adds an opmode for an opmode class. The class must be a public, non-abstract subclass of OpMode
    * with a public constructor that either takes no arguments or accepts a single argument
    * assignable from this robot class type (the latter is preferred; if multiple match, the most
-   * specific parameter type is used). It's necessary to call publishOpModes() to make the added
-   * mode visible to the driver station.
+   * specific parameter type is used). Once the robot program has started, publishOpModes() must be
+   * called to make the added mode visible to the driver station.
    *
    * @param mode robot mode
    * @param name name of the operating mode
@@ -404,8 +404,8 @@ public abstract class OpModeRobot extends RobotBase {
    * Adds an opmode for an opmode class annotated with {@link Autonomous}, {@link Teleop}, or {@link
    * Utility}. The class must be a public, non-abstract subclass of OpMode with a public constructor
    * that either takes no arguments or accepts a single argument assignable from this robot class
-   * type (if multiple match, the most specific parameter type is used). It's necessary to call
-   * publishOpModes() to make the added mode visible to the driver station.
+   * type (if multiple match, the most specific parameter type is used). Once the robot program has
+   * started, publishOpModes() must be called to make the added mode visible to the driver station.
    *
    * @param cls class to add
    * @throws IllegalArgumentException if class does not meet criteria
@@ -461,8 +461,9 @@ public abstract class OpModeRobot extends RobotBase {
 
   /**
    * Scans for classes in the specified package and all nested packages that are annotated with
-   * {@link Autonomous}, {@link Teleop}, or {@link Utility} and registers them. It's necessary to
-   * call publishOpModes() to make the added modes visible to the driver station.
+   * {@link Autonomous}, {@link Teleop}, or {@link Utility} and registers them. Once the robot
+   * program has started, publishOpModes() must be called to make the added modes visible to the
+   * driver station.
    *
    * @param pkg package to scan
    */
@@ -511,8 +512,8 @@ public abstract class OpModeRobot extends RobotBase {
   }
 
   /**
-   * Removes an operating mode option. It's necessary to call publishOpModes() to make the removed
-   * mode no longer visible to the driver station.
+   * Removes an operating mode option. Once the robot program has started, publishOpModes() must be
+   * called to make the removed mode no longer visible to the driver station.
    *
    * @param mode robot mode
    * @param name name of the operating mode
@@ -524,7 +525,10 @@ public abstract class OpModeRobot extends RobotBase {
     }
   }
 
-  /** Publishes the operating mode options to the driver station. */
+  /**
+   * Publishes the operating mode options to the driver station. This happens automatically when the
+   * robot program starts.
+   */
   public void publishOpModes() {
     RobotState.publishOpModes();
   }
@@ -966,6 +970,9 @@ public abstract class OpModeRobot extends RobotBase {
   /** Provide an alternate "main loop" via startCompetition(). */
   @Override
   public final void startCompetition() {
+    // Include opmodes added in the robot's constructor
+    RobotState.publishOpModes();
+
     if (isSimulation()) {
       simulationStart();
     }

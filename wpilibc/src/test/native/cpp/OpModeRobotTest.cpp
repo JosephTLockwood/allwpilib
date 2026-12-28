@@ -260,6 +260,28 @@ TEST_CASE_METHOD(OpModeRobotTest, "OpModeRobotTest RetainsFactoryOnReselection",
   CHECK(lifetime.expired());
 }
 
+TEST_CASE_METHOD(OpModeRobotTest, "OpModeRobotTest PublishesOpModesOnStart",
+                 "[wpilibc]") {
+  struct MyMockRobot : public MockRobot {
+    MyMockRobot() {
+      // No PublishOpModes() call
+      AddOpMode<MockOpMode>(wpi::RobotMode::AUTONOMOUS, "AddedInConstructor");
+    }
+  };
+  MyMockRobot robot;
+  CHECK(wpi::sim::DriverStationSim::GetOpModeOptions().size() == 0u);
+
+  std::thread robotThread{[&] { robot.StartCompetition(); }};
+  wpi::sim::WaitForProgramStart();
+
+  auto options = wpi::sim::DriverStationSim::GetOpModeOptions();
+  REQUIRE(options.size() == 1u);
+  CHECK(wpi::util::to_string_view(&options[0].name) == "AddedInConstructor");
+
+  robot.EndCompetition();
+  robotThread.join();
+}
+
 TEST_CASE_METHOD(OpModeRobotTest, "OpModeRobotTest ClearOpModes", "[wpilibc]") {
   struct MyMockRobot : public MockRobot {
     MyMockRobot() {

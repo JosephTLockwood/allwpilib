@@ -120,7 +120,7 @@ Providing the top-level teleop, autonomous, and utility selection available in t
 
 - OpModes are usually registered via annotation of classes.  These annotations may specify a name (or default to the class name), group name (for grouping of routines in the selection list), description, and optional display colors.  Annotations are used to specify whether the class is a teleop, auto, or utility opmode.
 
-- OpModes may also be registered via explicit function calls.  As C++ does not support annotations, function call registration is the only available method in that language.  If manually registered, `publishOpModes()` must be called to publish the list of opmodes to the DS.
+- OpModes may also be registered via explicit function calls.  As C++ does not support annotations, function call registration is the only available method in that language.  The list of opmodes is published to the DS when the robot program starts, after the robot class is constructed. If opmodes are registered or removed later than that, `publishOpModes()` must be called to publish the new list.
 
 - For maximum flexibility, all code in the robot project has access to the enable/disable state, the overall robot teleop/auto/utility mode, and the selected opmodes for teleop, auto, and utility (even when the robot is disabled).
 
